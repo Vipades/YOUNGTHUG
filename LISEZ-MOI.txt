@@ -1,0 +1,200 @@
+YOUNGTHUG — site web
+====================
+
+STRUCTURE
+---------
+index.html            la boutique (structure de la page)
+product.html          la fiche produit (une seule page pour tous les articles)
+admin.html            l'administration (page dédiée, hors indexation)
+css/style.css         l'apparence de la boutique
+css/admin.css         l'apparence de l'administration
+js/core.js            données partagées : catalogue, stock, réglages, stockage
+js/main.js            la boutique : panier, compte, recherche, panneaux
+js/product.js         la fiche produit (galerie, tailles, modèles, partage)
+js/admin.js           le tableau de bord administration
+data/site-data.js     LE fichier de données : catégories, produits, stock, réglages
+images/               les photos (.webp, format léger)
+
+Ne renomme pas ces dossiers : les chemins des images et des scripts
+en dépendent.
+
+
+VOIR LE SITE
+------------
+Le plus simple : double-clique sur index.html.
+
+Pour un rendu identique à la mise en ligne (et pour que le stock, le
+panier et l'administration soient partagés entre les pages), lance un
+petit serveur local dans ce dossier :
+
+  python -m http.server 8000
+  puis ouvre http://localhost:8000
+
+(Le double-clic fonctionne aussi, mais chaque fichier ouvert en file://
+peut avoir son propre stockage local.)
+
+
+METTRE EN LIGNE
+---------------
+Envoie à la racine de ton hébergement, en gardant les dossiers :
+
+  index.html
+  product.html
+  admin.html
+  css/
+  js/
+  data/
+  images/
+
+Le dossier _backup_pre_audit/ est une sauvegarde locale : ne l'envoie pas.
+Aucun serveur ni base de données n'est nécessaire : c'est un site statique.
+
+
+OUVRIR L'ADMINISTRATION
+-----------------------
+Appui long (1 seconde) sur le logo YOUNGTHUG en bas de la boutique.
+Tu arrives sur admin.html. Code d'accès : 2727
+(dans js/admin.js, constante ADMIN_PIN).
+
+Le code reste demandé à chaque nouvel onglet (sessionStorage) et le
+bouton « Verrouiller » permet de sortir rapidement. La page admin.html
+est en noindex,nofollow : elle ne doit pas apparaître dans Google.
+
+Sur mobile, la navigation devient une barre en bas de l'écran.
+
+
+LE TABLEAU DE BORD
+------------------
+Cinq sections, accessibles via la barre latérale ou l'adresse :
+
+  #/overview     chiffres clés, alertes stock, dernières modifications,
+                 actions rapides
+  #/stock        quantités par taille et par modèle, recherche, filtres,
+                 sélection multiple ( Tout à 0 / Tout à 5 / valeur )
+  #/products     catalogue : ajouter, modifier, supprimer, filtrer
+  #/categories   ajouter, renommer, supprimer (une catégorie utilisée
+                 ne peut pas être supprimée)
+  #/settings     WhatsApp, livraison, adresse du site, export/import,
+                 retour aux données publiées
+
+Raccourcis clavier :  /  chercher dans la vue courante
+                      N  nouveau produit
+                 Ctrl+S enregistrer la fiche ouverte
+                 Échap  fermer la fiche ou la confirmation
+
+La fiche produit s'ouvre dans un tiroir : nom, catégorie, description,
+prix, promo, ancien prix, photos, modèles, tailles et stock. Les photos
+uploadées sont compressées automatiquement (max 1100 px, WebP) avant
+d'être enregistrées dans le stockage local. Maximum 6 photos par produit.
+Les modèles peuvent être ajoutés, renommés et supprimés directement dans
+cette fiche ; leur clé "k" est générée automatiquement sans écraser une
+clé existante.
+
+
+APRÈS CHAQUE MODIFICATION
+-------------------------
+Clique sur « Exporter » (bouton rouge dans la barre latérale, toujours
+visible). UN SEUL fichier se télécharge : site-data.js.
+Remplace data/site-data.js sur ton hébergement. C'est tout.
+
+Le point orange à côté du bouton indique qu'il y a des modifications non
+publiées. Le numéro de version du fichier empêche un ancien cache local
+d'écraser des données plus récentes. Tu n'as plus à remplacer index.html
+ni product.html quand tu changes un prix ou une quantité.
+
+Dans #/settings, tu trouves aussi :
+- une sauvegarde JSON complète à télécharger,
+- un import de sauvegarde JSON,
+- « Revenir aux données publiées » pour effacer les modifications
+  non exportées de cet appareil.
+
+ATTENTION : tant que tu n'exportes pas, les modifications restent
+uniquement dans le navigateur de l'appareil utilisé (localStorage).
+Si tu vides les données du navigateur avant d'exporter, elles sont perdues.
+
+
+MODIFIER LES ARTICLES À MODÈLES (BASKETS)
+-----------------------------------------
+Ouvre Produits → Modifier → section « Modèles / variantes ». Chaque
+modèle a un nom, une photo, des pointures et un stock propre.
+
+Dans le fichier de données, cela donne :
+
+  "models": [
+    { "k": "nb530", "n": "New Balance 530 Blanc",
+      "sizes": ["41","42","43","44","45"],
+      "img": "images/nb530.webp", "thumb": "images/nb530-sm.webp" }
+  ]
+
+Le champ "k" doit rester unique et ne pas changer (il sert de clé de stock :
+"nb530::42"). Les produits sans modèles utilisent "sizes". Supprimer un
+produit retire aussi ses lignes du panier local.
+
+
+RÉGLAGES
+--------
+Ouvre admin.html → Réglages. Les valeurs sont enregistrées dans
+data/site-data.js sous la clé "settings" et exportées avec le catalogue :
+
+  SHOP_WA     numéro WhatsApp Business   (actuel : 22787177000)
+  SHIPPING    livraison Niamey            (actuel : 1000 F)
+  FREE_FROM   livraison offerte dès       (actuel : 15000 F)
+  SITE_URL    adresse publique du site    (ex. https://youngthug.ne)
+
+Sans adresse publique, le site utilise l'URL depuis laquelle il est
+ouvert. Les valeurs par défaut sont définies en haut de js/core.js.
+
+L'ancien panneau caché dans index.html a été supprimé : toute la gestion
+se fait maintenant dans admin.html.
+
+
+PHOTOS
+------
+Deux tailles recommandées :
+  nom-sm.webp   300x300   (grille, tendances)
+  nom.webp      620x620   (fiche produit)
+L'admin accepte aussi un upload direct : la photo est redimensionnée et
+compressée avant d'être enregistrée. Évite les photos de plus de 12 Mo.
+
+Si tu ajoutes un fichier à la main, garde des noms simples, sans espaces
+ni accents : images/tshirt-noir.webp.
+
+
+CE QUI EST NOUVEAU / LIMITES
+----------------------------
+- Un seul fichier de données (data/site-data.js) au lieu de réécrire
+  index.html et product.html à chaque export.
+- Administration séparée : aucun impact sur le chargement de la boutique,
+  et les scripts partagés vivent dans js/core.js.
+- La boutique et la fiche produit reprennent le même style sombre/rouge
+  que l'administration (css/style.css).
+- La fiche produit est une vraie page : partage WhatsApp/Facebook avec
+  titre, description, image et données produit (JSON-LD).
+- Le panier, la recherche, le compte et le bouton de fermeture
+  fonctionnent aussi sur product.html.
+- Le code d'accès admin reste côté navigateur : ce n'est pas une
+  sécurité serveur. Toute personne qui lit js/admin.js peut le voir.
+  Pour protéger réellement le catalogue, il faudra un petit backend
+  (Supabase, Firebase, Airtable ou Google Apps Script).
+- Le stock et les commandes restent sur l'appareil du client. La
+  confirmation se fait sur WhatsApp, avec une référence YT-… incluse
+  dans le message.
+- Les notes/avis affichés viennent des données du produit. Ne mets que
+  de vrais avis.
+- Les balises Open Graph de la fiche produit sont appliquées côté
+  navigateur : les crawleurs sans JavaScript voient les balises génériques.
+
+
+TESTER APRÈS UNE MODIFICATION
+-----------------------------
+1. La boutique affiche les articles et les tendances.
+2. Une recherche puis Entrée filtre la grille sans recharger la page.
+3. Cliquer une carte ouvre product.html?id=… avec le bon titre.
+4. Ajouter au panier ouvre le panneau ; la croix et Échap le ferment.
+5. Sur product.html, le panier, le compte et la recherche répondent.
+6. Le lien « Commander via WhatsApp » contient la référence YT-… et le
+   panier n'est pas vidé automatiquement.
+7. Admin : modifier un stock, exporter, remplacer data/site-data.js,
+   recharger, vérifier que la valeur est toujours là.
+8. Admin : modifier un modèle (nom, pointure, stock), enregistrer,
+   vérifier que la fiche produit affiche la bonne variante.

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOUNGTHUG — Streetwear Niamey</title>
+<meta name="description" content="YOUNGTHUG — vêtements et accessoires streetwear homme à Niamey. Livraison 24h, paiement Mobile Money ou espèces à la livraison.">
+<meta property="og:title" content="YOUNGTHUG — Streetwear Niamey">
+<meta property="og:description" content="Baskets, pantalons, hauts et accessoires. Commande en 1 message WhatsApp. Livraison Niamey.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/nb530.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="index.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Store",
+  "name": "YOUNGTHUG",
+  "image": "images/nb530.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Niamey",
+    "addressCountry": "NE"
+  },
+  "telephone": "+227 87 17 70 00",
+  "priceRange": "$$"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+
+<!-- ======= HERO (promo banner) ======= -->
+<section class="hero" aria-label="Bienvenue">
+  <div class="hero-bg"></div>
+  <div class="hero-water"></div>
+  <div class="hero-frame">
+    <p class="hero-label">Streetwear · Niamey</p>
+    <h1 class="hero-title display">YOUNG<span>THUG</span></h1>
+    <p class="hero-sub">Livraison 24h à Niamey · Paiement Mobile Money ou espèces à la livraison</p>
+    <button class="hero-arrow" id="heroArrow" type="button" aria-label="Aller à la boutique">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ======= HEADER (Amazon-style) ======= -->
+<header>
+  <div class="hd-bar">
+    <div class="hd-logo-wrap">
+      <a class="hd-logo display" id="hdLogo" href="./">YOUNG<span>THUG</span></a>
+    </div>
+    <div class="hd-search-wrap">
+      <form id="searchForm" class="hd-search" role="search">
+        <span class="hd-search-category" aria-hidden="true">Toutes</span>
+        <label class="skip-link" for="searchInput">Rechercher un article</label>
+        <input type="search" id="searchInput" name="q" placeholder="Rechercher sur YOUNGTHUG" autocomplete="off">
+        <button class="hd-search-btn" id="searchBtn" type="submit" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="hd-tools">
+      <div class="hd-ship">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div>Livraison<b>Niamey, NE</b></div>
+      </div>
+      <button class="hd-btn" id="acctBtn" type="button" aria-label="Mon compte">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <div class="hd-btn-label" id="acctLabel">Bonjour,<b>Se connecter</b></div>
+      </button>
+      <button class="hd-btn" id="cartBtn" type="button" aria-label="Ouvrir le panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h2l.4 2M7 13h10l3-7H6.4M7 13L5.4 6M7 13l-1.6 4h11.7"/><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span class="hd-cart-badge" id="cartBadge">0</span>
+        <div class="hd-btn-label">Panier<b id="cartTotalLabel">0 F</b></div>
+      </button>
+    </div>
+  </div>
+  <div class="hd-suggest" id="suggest" aria-label="Suggestions"></div>
+</header>
+
+<!-- ======= NAV (départements) ======= -->
+<nav class="dept-nav" aria-label="Catégories">
+  <div class="dept-list" id="deptList"></div>
+</nav>
+
+<!-- ======= TENDANCES ======= -->
+<section class="scroll-section">
+  <h2 class="scroll-section-title display">Tendances</h2>
+  <div class="scroll-row"><div class="scroll-track" id="trendTrack"></div></div>
+</section>
+
+<!-- ======= GRILLE ======= -->
+<main id="main-content">
+  <h2 class="section-title display">Collection</h2>
+  <p class="result-count" id="resultCount" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <noscript><p class="empty-state">Active JavaScript pour voir le catalogue et commander.</p></noscript>
+</main>
+
+<!-- ======= VU RÉCEMMENT ======= -->
+<section class="recently" id="recentSection" hidden>
+  <h2 class="scroll-section-title display">Vu récemment</h2>
+  <div class="scroll-row"><div class="scroll-track" id="recentTrack"></div></div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <p class="ft-logo display" id="ftLogo" style="cursor:default; user-select:none;">YOUNG<span>THUG</span></p>
+  <p class="ft-txt">Vêtements et accessoires homme, esprit rue. Sélection limitée, pièces renouvelées chaque mois. Basé à Niamey.</p>
+  <div class="ft-grid">
+    <div class="ft-col">
+      <h4>Commander</h4>
+      <p>WhatsApp : +227 87 17 70 00</p>
+      <p>Orange Money · Moov Money</p>
+      <p>Espèces à la livraison</p>
+    </div>
+    <div class="ft-col">
+      <h4>Livraison</h4>
+      <p id="ftShipCost">Niamey : 1 000 F — sous 24h</p>
+      <p>Hors Niamey : nous consulter</p>
+      <p id="ftFreeFrom">Offerte dès 15 000 F</p>
+    </div>
+    <div class="ft-col">
+      <h4>Échange</h4>
+      <p>Sous 48h après réception</p>
+      <p>Article non porté, étiquette intacte</p>
+    </div>
+    <div class="ft-col">
+      <h4>Nous suivre</h4>
+      <p>Instagram · @n_rah_style</p>
+      <p>Facebook · YOUNGTHUG</p>
+    </div>
+  </div>
+  <p class="ft-bottom">© 2026 YOUNGTHUG — Niamey, Niger. Tous droits réservés.</p>
+</footer>
+
+<!-- ======= PANIER ======= -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Panier" aria-hidden="true" inert>
+  <div class="dr-head">
+    <h2 class="dr-title display">Panier <span class="dr-count" id="drCount">0</span></h2>
+    <button class="dr-close" id="drClose" type="button" aria-label="Fermer le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot" id="drFoot" style="display:none;"></div>
+</aside>
+
+<!-- ======= COMPTE ======= -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="mdTitle" aria-hidden="true" inert>
+  <div class="md-head">
+    <h2 class="md-title display" id="mdTitle">Créer un compte</h2>
+    <button class="dr-close" id="mdClose" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="md-sub" id="mdSub">Commande plus vite, garde ton historique.</p>
+  <div id="mdContent"></div>
+</div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+_backup_pre_audit/
+.kilo/
+.DS_Store
+Thumbs.db
+*.log
