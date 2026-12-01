@@ -99,29 +99,16 @@ function starsHTML(rating){
 function cardHTML(p){
   const out = totalStock(p.id) === 0;
   const tag = out ? '<span class="badge out">Épuisé</span>' : badgeHTML(p);
-  const ms = modelsOf(p);
-  const visual = ms && ms.length
-    ? `<div class="carou" data-carou="${escapeAttr(p.id)}">
-         ${ms.map((m, i) => `<img src="${escapeAttr(safeImg(m.thumb))}" alt="${escapeAttr(m.n)}" width="300" height="300" loading="lazy" decoding="async" class="${i === 0 ? 'on' : ''}">`).join('')}
-       </div>
-       <span class="count-pill">${ms.length} modèles</span>
-       <div class="carou-dots">${ms.map((m, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>`
-    : thumbHTML(p, true);
-  const stars = p.rating ? starsHTML(p.rating) : '';
-  const rev = p.reviews ? `<span>(${p.reviews})</span>` : '';
   const price = effectivePrice(p);
   const old = oldPrice(p);
   const href = `product.html?id=${encodeURIComponent(p.id)}`;
-  return `<a class="card float-card${out ? ' sold' : ''}" href="${href}" data-id="${escapeAttr(p.id)}"
+  return `<a class="card${out ? ' sold' : ''}" href="${href}" data-id="${escapeAttr(p.id)}"
        aria-label="${escapeAttr(p.name + ' — ' + money(price) + (out ? ' — épuisé' : ''))}">
-    <div class="thumb">${tag}${visual}</div>
+    <div class="thumb">${tag}${thumbHTML(p, true)}</div>
     <div class="info">
-      <div class="rating" aria-label="Note ${escapeAttr(p.rating || 0)} sur 5">${stars}${rev}</div>
-      <p class="pname">${escape(p.name)}</p>
       <p class="pmeta">${escape(catOf(p))}</p>
-      <p class="price">${money(price)}${old ? `<span class="old">${money(old)}</span>` : ''}</p>${p.promo ? '<span class="badge promo">Promo</span>' : ''}
-      <div class="delivery">Livraison 24h à Niamey</div>
-      <span class="cta">${out ? 'Épuisé' : 'Voir l’article'}</span>
+      <p class="pname">${escape(p.name)}</p>
+      <p class="price">${money(price)}${old ? `<span class="old">${money(old)}</span>` : ''}${p.promo ? '<span class="badge promo">Promo</span>' : ''}</p>
     </div>
   </a>`;
 }
@@ -156,21 +143,6 @@ function renderGrid(){
     return;
   }
   grid.innerHTML = list.map(cardHTML).join('');
-  bindCarousels();
-}
-
-function renderTrend(){
-  const track = el('trendTrack');
-  if(!track) return;
-  const picks = categories.map(c => {
-    const inCat = products.filter(p => catOf(p) === c.name);
-    return inCat.find(p => totalStock(p.id) > 0) || inCat[0];
-  }).filter(Boolean);
-  if(!picks.length){ track.innerHTML = ''; return; }
-  const html = picks.map(cardHTML).join('');
-  /* la seconde copie est décorative : inert évite les doublons au clavier */
-  track.innerHTML = html + `<div class="marquee-dupe" aria-hidden="true" inert>${html}</div>`;
-  bindCarousels();
 }
 
 function renderRecent(){
@@ -181,7 +153,6 @@ function renderRecent(){
   if(!items.length){ section.hidden = true; track.innerHTML = ''; return; }
   section.hidden = false;
   track.innerHTML = items.map(cardHTML).join('');
-  bindCarousels();
 }
 
 function renderDepts(){
@@ -268,49 +239,7 @@ function bindDepts(){
   deptsBound = true;
 }
 
-/* ---------------------------------------------------------------
-   Carrousel des modèles : seule la partie visible tourne.
-   --------------------------------------------------------------- */
-const CAROU_DELAY = 2200;
-let carouTimer = null;
-let carouStep = 0;
-const carouSeen = new Set();
-let carouWatcher = null;
 
-if(!reducedMotion && 'IntersectionObserver' in window){
-  carouWatcher = new IntersectionObserver(entries => {
-    entries.forEach(e => e.isIntersecting ? carouSeen.add(e.target) : carouSeen.delete(e.target));
-    if(carouSeen.size && !carouTimer) carouTimer = setInterval(tickCarousels, CAROU_DELAY);
-    if(!carouSeen.size && carouTimer){ clearInterval(carouTimer); carouTimer = null; }
-  }, { threshold: 0.25 });
-}
-
-function tickCarousels(){
-  carouStep++;
-  carouSeen.forEach(box => {
-    if(!box.isConnected) return;
-    const imgs = box.querySelectorAll('img');
-    if(imgs.length < 2) return;
-    const dots = box.parentElement.querySelectorAll('.carou-dots i');
-    const at = carouStep % imgs.length;
-    imgs.forEach((im, i) => im.classList.toggle('on', i === at));
-    dots.forEach((d, i) => d.classList.toggle('on', i === at));
-    box.dataset.at = at;
-  });
-  if(carouSeen.size === 0){ clearInterval(carouTimer); carouTimer = null; }
-}
-
-function bindCarousels(){
-  if(!carouWatcher) return;
-  /* on recrée l'observation après chaque re-rendu pour ne pas garder
-     en mémoire des cartes supprimées du DOM */
-  carouWatcher.disconnect();
-  carouSeen.clear();
-  document.querySelectorAll('.carou').forEach(c => {
-    if(c.querySelectorAll('img').length > 1) carouWatcher.observe(c);
-  });
-  if(!carouSeen.size && carouTimer){ clearInterval(carouTimer); carouTimer = null; }
-}
 
 /* =======================================================================
    PANIER
@@ -850,11 +779,7 @@ function updateFooterInfo(){
    BOUTIQUE (index)
    ======================================================================= */
 function bindStorefront(){
-  const heroArrow = el('heroArrow');
-  if(heroArrow) heroArrow.addEventListener('click', () => {
-    const header = document.querySelector('header');
-    if(header) header.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-  });
+  // hero is intentionally minimal (no CTA buttons)
 
   const logo = el('hdLogo');
   if(logo) logo.addEventListener('click', e => {
@@ -865,20 +790,7 @@ function bindStorefront(){
     }
   });
 
-  /* glisser manuellement sur les rangées */
-  document.querySelectorAll('.scroll-row').forEach(row => {
-    let down = false, startX = 0, startScroll = 0;
-    const begin = x => { down = true; row.classList.add('dragging'); startX = x; startScroll = row.scrollLeft; };
-    const move  = x => { if(down) row.scrollLeft = startScroll - (x - startX); };
-    const stop  = () => { down = false; row.classList.remove('dragging'); };
-    row.addEventListener('mousedown', e => begin(e.pageX));
-    row.addEventListener('mousemove', e => move(e.pageX));
-    row.addEventListener('mouseup', stop);
-    row.addEventListener('mouseleave', stop);
-    row.addEventListener('touchstart', e => begin(e.touches[0].pageX), { passive:true });
-    row.addEventListener('touchmove',  e => move(e.touches[0].pageX),  { passive:true });
-    row.addEventListener('touchend', stop);
-  });
+  // storefront interactions are handled by shared bindings
 
 }
 
@@ -924,7 +836,6 @@ if(isProductPage){
 
   handleHash();
   renderGrid();
-  renderTrend();
   renderDepts();
   bindDepts();
   renderRecent();

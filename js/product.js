@@ -104,6 +104,18 @@
     return gallery;
   }
 
+  function renderSimilarProducts(p){
+    const section = el('similarProducts');
+    const grid = el('similarGrid');
+    if(!section || !grid) return;
+    const sameCat = products.filter(x => Number(x.id) !== Number(p.id) && x.catId === p.catId);
+    const others = products.filter(x => Number(x.id) !== Number(p.id) && x.catId !== p.catId);
+    const picks = sameCat.concat(others).slice(0, 4);
+    if(!picks.length){ section.hidden = true; grid.innerHTML = ''; return; }
+    section.hidden = false;
+    grid.innerHTML = picks.map(cardHTML).join('');
+  }
+
   function renderProductPage(){
     const id = getProductIdFromUrl();
     const p = id ? byId(id) : null;
@@ -139,9 +151,8 @@
     el('productGallery').innerHTML = galleryHTML(p, model, ms);
 
     el('productTitle').textContent = p.name;
-    el('productRating').innerHTML = p.rating
-      ? `<div class="rating" aria-label="Note ${escapeAttr(p.rating)} sur 5">${starsHTML(p.rating)} <span>(${p.reviews || 0} avis)</span></div>`
-      : '';
+    const rating = el('productRating');
+    if(rating) rating.innerHTML = '';
 
     const price = effectivePrice(p);
     const old = oldPrice(p);
@@ -200,6 +211,7 @@
 
     updateWaSingle(p);
     applySeo(p);
+    renderSimilarProducts(p);
     return true;
   }
 

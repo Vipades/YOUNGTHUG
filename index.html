@@ -33,20 +33,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main-content">Aller au contenu</a>
 
-<!-- ======= HERO (promo banner) ======= -->
+<!-- ======= HERO ======= -->
 <section class="hero" aria-label="Bienvenue">
-  <div class="hero-bg"></div>
-  <div class="hero-water"></div>
+  <div class="hero-media" aria-hidden="true">
+    <img src="images/hero.jpg" alt="" width="5289" height="3526" loading="eager" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-frame">
-    <p class="hero-label">Streetwear · Niamey</p>
+    <p class="hero-kicker">Niamey</p>
     <h1 class="hero-title display">YOUNG<span>THUG</span></h1>
-    <p class="hero-sub">Livraison 24h à Niamey · Paiement Mobile Money ou espèces à la livraison</p>
-    <button class="hero-arrow" id="heroArrow" type="button" aria-label="Aller à la boutique">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
+    <p class="hero-sub">Streetwear sélectionné. Essentiel. Intemporel.</p>
   </div>
 </section>
 
@@ -58,7 +57,6 @@
     </div>
     <div class="hd-search-wrap">
       <form id="searchForm" class="hd-search" role="search">
-        <span class="hd-search-category" aria-hidden="true">Toutes</span>
         <label class="skip-link" for="searchInput">Rechercher un article</label>
         <input type="search" id="searchInput" name="q" placeholder="Rechercher sur YOUNGTHUG" autocomplete="off">
         <button class="hd-search-btn" id="searchBtn" type="submit" aria-label="Rechercher">
@@ -90,23 +88,29 @@
   <div class="dept-list" id="deptList"></div>
 </nav>
 
-<!-- ======= TENDANCES ======= -->
-<section class="scroll-section">
-  <h2 class="scroll-section-title display">Tendances</h2>
-  <div class="scroll-row"><div class="scroll-track" id="trendTrack"></div></div>
-</section>
-
 <!-- ======= GRILLE ======= -->
-<main id="main-content">
-  <h2 class="section-title display">Collection</h2>
-  <p class="result-count" id="resultCount" aria-live="polite"></p>
+<main id="main-content" class="home-main">
+  <div class="section-head section-head-main">
+    <div>
+      <p class="section-kicker">Collection</p>
+      <h2 class="section-title display">La sélection</h2>
+    </div>
+    <div class="section-tools">
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="grid" id="grid"></div>
   <noscript><p class="empty-state">Active JavaScript pour voir le catalogue et commander.</p></noscript>
 </main>
 
 <!-- ======= VU RÉCEMMENT ======= -->
-<section class="recently" id="recentSection" hidden>
-  <h2 class="scroll-section-title display">Vu récemment</h2>
+<section class="recently home-section" id="recentSection" hidden>
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">Pour toi</p>
+      <h2 class="scroll-section-title display">Vu récemment</h2>
+    </div>
+  </div>
   <div class="scroll-row"><div class="scroll-track" id="recentTrack"></div></div>
 </section>
 

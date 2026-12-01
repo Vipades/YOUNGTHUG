@@ -29,7 +29,6 @@
       </div>
       <div class="hd-search-wrap">
         <form id="searchForm" class="hd-search" role="search">
-          <span class="hd-search-category" aria-hidden="true">Toutes</span>
           <label class="skip-link" for="searchInput">Rechercher un article</label>
           <input type="search" id="searchInput" name="q" placeholder="Rechercher sur YOUNGTHUG" autocomplete="off">
           <button class="hd-search-btn" id="searchBtn" type="submit" aria-label="Rechercher">
@@ -64,16 +63,15 @@
   </nav>
 
   <!-- ======= PRODUCT PAGE ======= -->
-  <main id="main-content">
+  <main id="main-content" class="product-main">
     <section class="product-page">
       <div class="product-gallery" id="productGallery"></div>
       <div class="product-info">
-        <p class="pdp-label"><span class="dot"></span>YOUNGTHUG · Streetwear Niamey</p>
+        <p class="section-kicker product-kicker">YOUNGTHUG / Niamey</p>
         <h1 class="product-title display" id="productTitle"></h1>
-        <div class="rating" id="productRating" aria-label="Note sur 5"></div>
         <p class="price" id="productPrice"></p>
         <p class="product-desc" id="productDesc" hidden></p>
-        <div class="delivery">Livraison 24h à Niamey · Paiement Mobile Money ou espèces à la livraison</div>
+        <div class="product-meta-line">Livraison 24h à Niamey · Mobile Money ou espèces</div>
 
         <div id="productModelsWrap" hidden>
           <p class="opt-label">Modèle</p>
@@ -105,6 +103,16 @@
           Partager cet article
         </button>
       </div>
+    </section>
+
+    <section class="similar-products" id="similarProducts" hidden aria-labelledby="similarTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Vous aimerez aussi</p>
+          <h2 class="section-title display" id="similarTitle">Articles similaires</h2>
+        </div>
+      </div>
+      <div class="grid similar-grid" id="similarGrid"></div>
     </section>
   </main>
 
