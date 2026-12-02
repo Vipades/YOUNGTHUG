@@ -1,0 +1,19 @@
+{
+  "name": "youngthug-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js backend for the YOUNGTHUG storefront (catalogue, stock, orders)",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js",
+    "admin:password": "node server/set-password.js",
+    "backup": "node server/backup.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

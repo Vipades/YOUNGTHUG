@@ -3,3 +3,8 @@ _backup_pre_audit/
 .DS_Store
 Thumbs.db
 *.log
+node_modules/
+.env
+data/*.db
+data/*.db-*
+

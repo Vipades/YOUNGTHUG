@@ -315,6 +315,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{outline:none;}
 }
 .empty b{display:block; color:var(--text); font-size:14px; margin-bottom:4px;}
 
+/* ============================ COMMANDES ============================ */
+.order-filters{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 16px;}
+.order-list{display:grid; gap:14px;}
+.order-card .panel-head h3{font-size:13px; letter-spacing:.4px;}
+.order-card .panel-head span{font-size:11px;}
+.order-lines{padding:14px 16px;}
+.order-lines .cr-line,.order-lines .cr-tot{
+  display:flex; justify-content:space-between; gap:14px; font-size:12.5px;
+  padding:6px 0; color:var(--muted);
+}
+.order-lines .cr-line span:last-child{font-variant-numeric:tabular-nums; color:var(--text);}
+.order-lines .cr-tot{
+  margin-top:8px; padding-top:11px; border-top:1px solid var(--line);
+  color:var(--text); font-weight:700; font-size:14px;
+}
+.order-actions{display:flex; justify-content:flex-end; gap:7px; padding:12px 16px; border-top:1px solid var(--line); background:var(--bg);}
+
 /* ============================ CATÉGORIES ============================ */
 .cat-add{display:flex; gap:9px; margin-top:14px;}
 .cat-add input{

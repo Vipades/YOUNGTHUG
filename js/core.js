@@ -130,7 +130,10 @@ function loadData(){
   const ev = Number(embedded.version) || 0;
   const lv = local ? Number(local.version) || 0 : -1;
   let chosen = embedded;
-  if(local && Array.isArray(local.products) && lv > ev) chosen = local;
+  /* Avec le backend, le serveur est la seule source de vérité : un vieux
+     localStorage ne doit jamais écraser le catalogue publié. */
+  if(embedded && embedded.api === true) chosen = embedded;
+  else if(local && Array.isArray(local.products) && lv > ev) chosen = local;
   else if(!Array.isArray(embedded.products) && local && Array.isArray(local.products)) chosen = local;
 
   /* les réglages publiés servent de base, puis la version choisie les écrase */
@@ -175,10 +178,56 @@ function saveData(){
   const ok = store.set(DATA_KEY, dataPayload());
   lastSaveError = !ok;
   if(!ok) toast('Mémoire du navigateur pleine — exporte les données puis allège les images.');
+  schedulePush();
   return ok;
 }
 const saveCatalog = saveData;
 const saveStock = saveData;
+
+/* =======================================================================
+   SYNCHRONISATION AVEC LE BACKEND
+   Quand data/site-data.js est généré par le serveur, chaque modification
+   de l'admin est publiée immédiatement (plus besoin d'exporter un fichier).
+   En site statique, ces fonctions ne font rien et l'ancien flux reste actif.
+   ======================================================================= */
+const API_ON = !!(window.YT_DATA && window.YT_DATA.api === true);
+let pushTimer = null;
+let apiOk = true;
+
+function pushDataNow(){
+  if(!API_ON || typeof fetch !== 'function') return Promise.resolve(true);
+  clearTimeout(pushTimer);
+  pushTimer = null;
+  return fetch('/api/data', {
+    method: 'PUT',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dataPayload())
+  }).then(async res => {
+    const json = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error(json.error || ('HTTP ' + res.status));
+    currentVersion = Number(json.version) || currentVersion;
+    store.set(DATA_KEY, dataPayload());
+    apiOk = true;
+    return true;
+  }).catch(err => {
+    apiOk = false;
+    toast('Serveur injoignable — modifications non publiées');
+    return false;
+  });
+}
+
+function schedulePush(){
+  if(!API_ON) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushDataNow, 400);
+}
+
+/* Applique le stock renvoyé par le serveur après une commande. */
+function applyStockMap(map){
+  if(!map || typeof map !== 'object') return;
+  stock = map;
+}
 
 loadData();
 

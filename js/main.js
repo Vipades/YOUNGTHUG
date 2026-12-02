@@ -252,7 +252,8 @@ let activeSize = {};
 let activeQty = 1;
 
 function makeRef(){
-  return 'YT-' + Date.now().toString(36).slice(-5).toUpperCase();
+  return 'YT-' + Date.now().toString(36).slice(-5).toUpperCase()
+    + Math.random().toString(36).slice(2, 5).toUpperCase();
 }
 
 const cartCount = () => cart.reduce((n, l) => byId(l.id) ? n + l.qty : n, 0);
@@ -412,7 +413,7 @@ function renderCart(){
 
 /* Le panier reste intact après l'ouverture de WhatsApp : l'utilisateur peut
    revenir, corriger, ou vider lui-même. */
-function onOrderSent(){
+async function onOrderSent(){
   if(!cart.length) return;
   const snapshot = {
     ref: orderRef,
@@ -429,7 +430,55 @@ function onOrderSent(){
   const orders = store.get('yt_orders') || [];
   orders.unshift(snapshot);
   store.set('yt_orders', orders.slice(0, 30));
+
+  /* Avec le backend, la commande est enregistrée et le stock réservé côté serveur. */
+  if(window.YT_DATA && window.YT_DATA.api === true){
+    try{
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ref: snapshot.ref,
+          customer: user ? { name: user.name, phone: user.phone } : {},
+          lines: cart.map(l => ({ id: l.id, size: l.size, model: l.model || null, qty: l.qty }))
+        })
+      });
+      const json = await res.json().catch(() => ({}));
+      if(!res.ok){
+        const detail = res.status === 409 && Array.isArray(json.shortages)
+          ? json.shortages.map(s => `${s.name} ${s.size} — ${s.available} disponible(s)`).join(' · ')
+          : (json.error || 'Commande non enregistrée.');
+        showOrderError(detail);
+        return;
+      }
+      if(json.stock) applyStockMap(json.stock);
+      if(json.order && json.order.ref) snapshot.ref = json.order.ref;
+    }catch(e){
+      showOrderError('Serveur injoignable — la commande n’a pas été enregistrée.');
+      return;
+    }
+  }
+
   setTimeout(() => showConfirmation(snapshot), 300);
+}
+
+function showOrderError(msg){
+  const foot = el('drFoot');
+  const body = el('drBody');
+  if(!foot || !body) return;
+  foot.style.display = 'none';
+  body.innerHTML = `
+    <div class="confirm">
+      <div class="confirm-ring" style="background:rgba(224,48,63,.12)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e0303f" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </div>
+      <h3 class="display">Commande non enregistrée</h3>
+      <p>${escape(msg)}</p>
+      <p class="pdp-note">Le message WhatsApp est ouvert : ne l’envoie pas et corrige ton panier.</p>
+      <button class="btn-start" id="backShopBtn" type="button">Continuer mes achats</button>
+      <button type="button" class="cl-del confirm-clear" data-act="clear">Vider le panier</button>
+    </div>`;
 }
 
 function showConfirmation(o){

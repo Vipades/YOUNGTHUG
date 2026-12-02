@@ -1,11 +1,12 @@
 /* YOUNGTHUG — application d'administration
    Page dédiée : admin.html. S'appuie sur js/core.js (données, stock, stockage).
-   Le code d'accès est un verrou de commodité côté navigateur, pas une sécurité. */
+   Avec le backend, le code est vérifié côté serveur (cookie de session).
+   Sans backend, l'ancien verrou local reste disponible par compatibilité. */
 'use strict';
 
 (function(){
 
-  const ADMIN_PIN   = '2727';
+  const ADMIN_PIN   = '2727'; // utilisé uniquement en mode site statique
   const SESSION_KEY = 'yt_admin_session';
   const EXPORT_KEY  = 'yt_last_export';
   const SAVED_KEY   = 'yt_saved_at';
@@ -13,13 +14,17 @@
   const MAX_IMAGES  = 6;
 
   const $ = id => document.getElementById(id);
+  const API_ON = !!(window.YT_DATA && window.YT_DATA.api === true);
 
   /* =========================================================
      ÉTAT
      ========================================================= */
-  let unlocked = (() => {
+  let unlocked = !API_ON && (() => {
     try{ return sessionStorage.getItem(SESSION_KEY) === '1'; }catch(e){ return false; }
   })();
+
+  let orders = [];
+  let orderStatusFilter = 'all';
 
   let route = 'overview';
   let pendingNewProduct = false;
@@ -97,6 +102,8 @@
   }
 
   function exportStamp(){
+    /* Avec le serveur, tout est publié dès l'enregistrement. */
+    if(API_ON) return Number(currentVersion) || 0;
     return Number(store.get(EXPORT_KEY)) || 0;
   }
 
@@ -168,14 +175,50 @@
     renderRoute();
   }
 
-  function tryUnlock(){
+  async function tryUnlock(){
     const pin = $('pin');
     const err = $('loginErr');
-    if(pin.value === ADMIN_PIN){
+    const value = pin.value.trim();
+    if(!value){
+      if(err) err.textContent = 'Entre ton code.';
+      pin.focus();
+      return;
+    }
+
+    if(API_ON){
+      const btn = $('loginBtn');
+      if(err) err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Connexion…';
+      try{
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: value })
+        });
+        const json = await res.json().catch(() => ({}));
+        if(!res.ok) throw new Error(json.error || 'Code incorrect.');
+        pin.value = '';
+        enterApp();
+        toast('Bienvenue dans l’espace administrateur', true);
+      }catch(e){
+        if(err) err.textContent = e.message || 'Serveur injoignable.';
+        pin.value = '';
+        pin.focus();
+      }finally{
+        btn.disabled = false;
+        btn.textContent = 'Déverrouiller';
+      }
+      return;
+    }
+
+    /* Mode statique : ancien comportement local. */
+    if(value === ADMIN_PIN){
       if(err) err.textContent = '';
       pin.value = '';
       enterApp();
-      toast('Bienvenue dans l’administration', true);
+      toast('Bienvenue dans l’espace administrateur', true);
     }else{
       if(err) err.textContent = 'Code incorrect.';
       pin.value = '';
@@ -184,12 +227,15 @@
   }
 
   function lock(){
+    if(API_ON){
+      fetch('/api/logout', { method:'POST', credentials:'same-origin' }).catch(() => {});
+    }
     try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){}
     unlocked = false;
     closeConfirm(false);
     closeDrawer(true);
     showLogin();
-    toast('Administration verrouillée');
+    toast('Espace administrateur verrouillé');
   }
 
   /* =========================================================
@@ -197,6 +243,7 @@
      ========================================================= */
   const ROUTES = {
     overview:   { title:"Vue d'ensemble", sub:'État de la boutique', render:renderOverview },
+    orders:     { title:'Commandes',      sub:'Commandes reçues et stock réservé', render:renderOrders },
     stock:      { title:'Stock',          sub:'Quantités par taille et par modèle', render:renderStock },
     products:   { title:'Produits',       sub:'Catalogue et fiches produits', render:renderProducts },
     categories: { title:'Catégories',     sub:'Organisation du catalogue', render:renderCategories },
@@ -232,6 +279,105 @@
     if(route === 'products'){ openDrawer(null); return; }
     pendingNewProduct = true;
     location.hash = '#/products';
+  }
+
+  /* =========================================================
+     COMMANDES (serveur)
+     ========================================================= */
+  const ORDER_LABELS = {
+    pending:'À traiter', confirmed:'Confirmée', completed:'Terminée', cancelled:'Annulée'
+  };
+  const ORDER_CLASSES = {
+    pending:'pill low', confirmed:'pill', completed:'pill neutral', cancelled:'pill out'
+  };
+
+  async function loadOrders(){
+    if(!API_ON) return [];
+    const res = await fetch('/api/orders', { credentials:'same-origin' });
+    const json = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error(json.error || 'Impossible de charger les commandes.');
+    orders = json.orders || [];
+    return orders;
+  }
+
+  function orderRowHTML(o){
+    const lines = (o.lines || []).map(l =>
+      `<div class="cr-line"><span>${escape(l.name)} · ${escape(sizeLabel(l.size))}${l.model ? ' · ' + escape(l.model) : ''} × ${l.qty}</span><span>${escape(money(l.total || 0))}</span></div>`
+    ).join('');
+    const customer = [o.customer && o.customer.name, o.customer && o.customer.phone]
+      .filter(Boolean).map(escape).join(' · ') || 'Client WhatsApp';
+    const actions = [];
+    if(o.status === 'pending') {
+      actions.push(`<button class="btn small" type="button" data-order-status="confirmed" data-ref="${escapeAttr(o.ref)}">Confirmer</button>`);
+      actions.push(`<button class="btn small ghost" type="button" data-order-status="cancelled" data-ref="${escapeAttr(o.ref)}">Annuler</button>`);
+    }
+    if(o.status === 'confirmed') {
+      actions.push(`<button class="btn small ghost" type="button" data-order-status="completed" data-ref="${escapeAttr(o.ref)}">Terminer</button>`);
+      actions.push(`<button class="btn small ghost" type="button" data-order-status="cancelled" data-ref="${escapeAttr(o.ref)}">Annuler</button>`);
+    }
+    return `<div class="panel order-card">
+      <div class="panel-head">
+        <div><h3>${escape(o.ref)}</h3><span>${escape(fmtDate(o.createdAt))} · ${customer}</span></div>
+        <span class="${ORDER_CLASSES[o.status] || 'pill neutral'}">${escape(ORDER_LABELS[o.status] || o.status)}</span>
+      </div>
+      <div class="order-lines">
+        ${lines}
+        <div class="cr-line"><span>Livraison Niamey</span><span>${o.ship === 0 ? 'Offerte' : escape(money(o.ship))}</span></div>
+        <div class="cr-tot"><span>Total</span><span>${escape(money(o.grand))}</span></div>
+      </div>
+      ${actions.length ? `<div class="order-actions">${actions.join('')}</div>` : ''}
+    </div>`;
+  }
+
+  function renderOrderList(){
+    const box = $('view').querySelector('.order-list');
+    if(!box) return;
+    const list = orderStatusFilter === 'all'
+      ? orders : orders.filter(o => o.status === orderStatusFilter);
+    box.innerHTML = list.length
+      ? list.map(orderRowHTML).join('')
+      : `<div class="panel"><div class="empty"><b>Aucune commande</b>Les commandes passées via WhatsApp apparaîtront ici.</div></div>`;
+  }
+
+  function renderOrders(){
+    const view = $('view');
+    if(!API_ON){
+      view.innerHTML = `<section class="section"><div class="panel"><div class="empty"><b>Mode statique</b>Les commandes sont enregistrées par le serveur. Démarre le backend Node.js pour les voir ici.</div></div></section>`;
+      return;
+    }
+    view.innerHTML = `<section class="section">
+      <div class="section-head">
+        <div><h2>Commandes</h2><p>Stock réservé à la création, rendu en cas d'annulation.</p></div>
+        <button class="btn small" type="button" data-orders-refresh>Actualiser</button>
+      </div>
+      <div class="order-filters">
+        ${['all','pending','confirmed','completed','cancelled'].map(s =>
+          `<button class="btn small ${orderStatusFilter === s ? '' : 'ghost'}" type="button" data-order-filter="${s}">${s === 'all' ? 'Toutes' : escape(ORDER_LABELS[s])}</button>`
+        ).join('')}
+      </div>
+      <div class="order-list"><div class="empty">Chargement…</div></div>
+    </section>`;
+    loadOrders().then(() => { if(route === 'orders') renderOrderList(); })
+      .catch(err => {
+        const n = view.querySelector('.order-list');
+        if(n) n.innerHTML = `<div class="empty"><b>Erreur</b>${escape(err.message)}</div>`;
+      });
+  }
+
+  async function updateOrderStatus(ref, status){
+    try{
+      const res = await fetch('/api/orders/' + encodeURIComponent(ref), {
+        method: 'PATCH',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      const json = await res.json().catch(() => ({}));
+      if(!res.ok) throw new Error(json.error || 'Erreur serveur.');
+      if(json.stock) stock = json.stock;
+      toast('Commande mise à jour', true);
+      renderOrders();
+    }catch(err){ toast(err.message || 'Erreur'); }
   }
 
   /* =========================================================
@@ -291,6 +437,10 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                   Ajouter un produit
                 </button>
+                <a class="btn" href="#/orders">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>
+                  Voir les commandes
+                </a>
                 <button class="btn" type="button" data-export>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
                   Exporter les données
@@ -1171,6 +1321,8 @@
 
   function exportData(){
     if(!saveNow()) return;
+    /* Avec le backend, les données sont déjà publiées : l'export sert de sauvegarde. */
+    if(API_ON){ backupJSON(); return; }
     const payload = dataPayload();
     const code = '/* YOUNGTHUG — données du site (catalogue + stock + réglages)\n'
       + '   Fichier généré par l’administration. Remplace data/site-data.js sur le serveur.\n'
@@ -1306,6 +1458,19 @@
     if(btn.hasAttribute('data-new-product')){ goNewProduct(); return; }
     if(btn.hasAttribute('data-export')){ exportData(); return; }
     if(btn.hasAttribute('data-backup')){ backupJSON(); return; }
+    if(btn.hasAttribute('data-orders-refresh')){ renderOrders(); return; }
+    if(btn.hasAttribute('data-order-filter')){
+      orderStatusFilter = btn.dataset.orderFilter;
+      $('view').querySelectorAll('[data-order-filter]').forEach(b => {
+        b.classList.toggle('ghost', b.dataset.orderFilter !== orderStatusFilter);
+      });
+      renderOrderList();
+      return;
+    }
+    if(btn.hasAttribute('data-order-status')){
+      updateOrderStatus(btn.dataset.ref, btn.dataset.orderStatus);
+      return;
+    }
     if(btn.hasAttribute('data-settings-save')){ saveSettings(); return; }
     if(btn.hasAttribute('data-reset-local')){ resetLocal(); return; }
 
@@ -1544,6 +1709,17 @@
     updateExportState();
     const saved = store.get(SAVED_KEY);
     setSaveState('ok', saved ? 'Enregistré' : 'Prêt');
+
+    if(API_ON){
+      /* La session est un cookie httpOnly : on demande au serveur. */
+      showLogin();
+      fetch('/api/session', { credentials:'same-origin' })
+        .then(r => r.json())
+        .then(j => { if(j.ok) enterApp(); })
+        .catch(() => {});
+      return;
+    }
+
     if(unlocked){
       $('login').hidden = true;
       $('app').hidden = false;
