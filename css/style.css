@@ -126,11 +126,11 @@ header{
 .sg-item{display:flex; align-items:center; gap:11px; padding:8px; border-radius:9px; cursor:pointer;}
 .sg-item:hover{background:var(--card);}
 .sg-thumb{
-  width:42px; height:42px; border-radius:8px; background:var(--card); flex:0 0 auto;
+  width:42px; height:42px; border-radius:8px; background:#fff; flex:0 0 auto;
   overflow:hidden; display:flex; align-items:center; justify-content:center;
   font-family:var(--display); font-size:10px; color:var(--muted);
 }
-.sg-thumb img{width:100%; height:100%; object-fit:cover;}
+.sg-thumb img{width:100%; height:100%; object-fit:contain;}
 .sg-txt{flex:1; min-width:0;}
 .sg-name{font-size:13px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .sg-cat{font-size:11px; color:var(--muted); margin:0;}
@@ -250,13 +250,13 @@ main{max-width:1320px; margin:0 auto; padding:0 16px 44px;}
 .card.active{border-color:var(--accent);}
 .card.sold{opacity:.55;}
 .thumb{
-  position:relative; aspect-ratio:3/4; overflow:hidden; background:#121214;
+  position:relative; aspect-ratio:3/4; overflow:hidden; background:#fff;
   display:flex; align-items:center; justify-content:center;
   font-family:var(--display); font-size:13px; letter-spacing:1px; color:var(--muted);
   border-bottom:1px solid rgba(255,255,255,.06);
 }
-.thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.7,.2,1);}
-.card:hover .thumb img{transform:scale(1.03);}
+.thumb img{width:100%; height:100%; object-fit:contain; display:block;}
+.card:hover .thumb img{transform:none;}
 .badge{
   position:absolute; top:12px; left:12px; font-size:9px; font-weight:600; letter-spacing:.12em;
   padding:6px 10px; border-radius:0; text-transform:uppercase; z-index:2;
@@ -335,10 +335,10 @@ main{max-width:1320px; margin:0 auto; padding:0 16px 44px;}
 }
 .pdp-brand span{color:var(--accent); opacity:.7;}
 .pdp-thumb{
-  width:100%; border-radius:12px; border:1px solid var(--line); background:var(--card);
+  width:100%; border-radius:12px; border:1px solid var(--line); background:#fff;
   overflow:hidden; flex:0 0 auto;
 }
-.pdp-thumb img{width:100%; height:auto; object-fit:cover; display:block;}
+.pdp-thumb img{width:100%; height:auto; object-fit:contain; display:block;}
 .pdp-main{flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; min-width:0;}
 .pdp-main .pname{font-size:18px; -webkit-line-clamp:unset; display:block;}
 .pdp-main .pmeta{font-size:12px;}
@@ -370,11 +370,11 @@ main{max-width:1320px; margin:0 auto; padding:0 16px 44px;}
 .models::-webkit-scrollbar{display:none;}
 .model{flex:0 0 auto; width:76px; cursor:pointer; background:none; border:none; padding:0; text-align:center;}
 .model-img{
-  width:76px; height:76px; border-radius:11px; overflow:hidden; background:var(--card);
+  width:76px; height:76px; border-radius:11px; overflow:hidden; background:#fff;
   border:2px solid transparent; transition:border-color .18s; position:relative;
 }
 .model.on .model-img{border-color:var(--accent);}
-.model-img img{width:100%; height:100%; object-fit:cover; display:block;}
+.model-img img{width:100%; height:100%; object-fit:contain; display:block;}
 .model.dead .model-img img{opacity:.35;}
 .model-img .x{
   position:absolute; inset:0; display:none; align-items:center; justify-content:center;
@@ -439,16 +439,16 @@ main{max-width:1320px; margin:0 auto; padding:0 16px 44px;}
 }
 .product-gallery{display:flex; flex-direction:column; gap:14px; min-width:0;}
 .product-main-img{
-  width:100%; aspect-ratio:3/4; background:#121214; border:1px solid rgba(255,255,255,.08);
+  width:100%; aspect-ratio:3/4; background:#fff; border:1px solid rgba(255,255,255,.08);
   border-radius:0; overflow:hidden; display:flex; align-items:center; justify-content:center;
   font-family:var(--display); font-size:28px; color:var(--muted);
 }
-.product-main-img img{width:100%; height:100%; object-fit:cover; display:block;}
+.product-main-img img{width:100%; height:100%; object-fit:contain; display:block;}
 .product-thumbs{display:flex; gap:10px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none;}
 .product-thumbs::-webkit-scrollbar{display:none;}
 .product-thumbs img{
-  width:72px; height:90px; border-radius:0; object-fit:cover; cursor:pointer;
-  border:1px solid rgba(255,255,255,.08); opacity:.55; background:#121214; flex:0 0 auto;
+  width:72px; height:90px; border-radius:0; object-fit:contain; cursor:pointer;
+  border:1px solid rgba(255,255,255,.08); opacity:.55; background:#fff; flex:0 0 auto;
   transition:opacity .2s, border-color .2s;
 }
 .product-thumbs img:hover{opacity:1; border-color:rgba(255,255,255,.2);}
@@ -507,8 +507,8 @@ main{max-width:1320px; margin:0 auto; padding:0 16px 44px;}
 @keyframes lineIn{from{opacity:0; transform:translateX(16px);}to{opacity:1; transform:none;}}
 .cart-line.removing{animation:lineOut .25s ease forwards;}
 @keyframes lineOut{to{opacity:0; transform:translateX(30px); max-height:0; padding:0; margin:0;}}
-.cl-thumb{width:76px; height:76px; border-radius:10px; flex:0 0 auto; background:var(--card); overflow:hidden; border:1px solid var(--line);}
-.cl-thumb img{width:100%; height:100%; object-fit:cover;}
+.cl-thumb{width:76px; height:76px; border-radius:10px; flex:0 0 auto; background:#fff; overflow:hidden; border:1px solid var(--line);}
+.cl-thumb img{width:100%; height:100%; object-fit:contain;}
 .cl-mid{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px;}
 .cl-name{font-size:13px; font-weight:600; margin:0; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
 .cl-size{font-size:11px; color:var(--muted); margin:0;}
@@ -611,8 +611,8 @@ footer > *{max-width:1320px; margin-left:auto; margin-right:auto;}
 .confirm .confirm-clear{margin-top:16px;}
 
 /* ============================ CARROUSEL DE MODÈLES ============================ */
-.carou{position:absolute; inset:0;}
-.carou img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease;}
+.carou{position:absolute; inset:0; background:#fff;}
+.carou img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .6s ease;}
 .carou img.on{opacity:1;}
 .carou-dots{display:none;}
 .count-pill{display:none;}
