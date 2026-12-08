@@ -116,15 +116,26 @@ function cardHTML(p){
 /* =======================================================================
    GRILLE + RECHERCHE
    ======================================================================= */
+/* Ordre mélangé une fois par chargement : les catégories ne sont plus
+   regroupées, mais l'ordre reste stable pendant la recherche et les filtres. */
+function shuffled(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const displayOrder = shuffled(products);
+
 function filteredSorted(){
   const q = filterState.search.trim().toLowerCase();
-  let list = products.filter(p =>
+  let list = displayOrder.filter(p =>
     (filterState.cat === 'all' || p.catId === filterState.cat) &&
     (!q || p.name.toLowerCase().includes(q) || catOf(p).toLowerCase().includes(q))
   );
   if(filterState.sort === 'asc')       list = [...list].sort((a, b) => a.price - b.price);
   else if(filterState.sort === 'desc') list = [...list].sort((a, b) => b.price - a.price);
-  else                                 list = [...list].sort((a, b) => b.id - a.id);
   return list;
 }
 
