@@ -1,0 +1,285 @@
+{
+  "description": "Registre des images produits : image source -> fichier dans images/demo -> id produit. Généré par tools/sync-demo-images.js.",
+  "updatedAt": "2026-12-08T21:28:19.871Z",
+  "nextProductId": 59,
+  "groups": [
+    {
+      "folder": "Haut",
+      "prefix": "haut",
+      "catId": "haut",
+      "categoryName": "Hauts"
+    },
+    {
+      "folder": "Bas",
+      "prefix": "bas",
+      "catId": "pantalon",
+      "categoryName": "Bas"
+    },
+    {
+      "folder": "Chausures",
+      "prefix": "chaussure",
+      "catId": "chaussure",
+      "categoryName": "Chaussures"
+    },
+    {
+      "folder": "accesoire/Chapeau",
+      "prefix": "chapeau",
+      "catId": "chapeau",
+      "categoryName": "Chapeaux"
+    },
+    {
+      "folder": "accesoire/Lunettes",
+      "prefix": "lunettes",
+      "catId": "lunettes",
+      "categoryName": "Lunettes"
+    },
+    {
+      "folder": "accesoire/Montres",
+      "prefix": "montre",
+      "catId": "montres",
+      "categoryName": "Montres"
+    }
+  ],
+  "images": [
+    {
+      "source": "Haut/6180Jcu6T8L._AC_SX679_.jpg",
+      "demo": "images/demo/haut-01.jpg",
+      "productId": 19,
+      "catId": "haut"
+    },
+    {
+      "source": "Haut/61g+RcAet8L._AC_SX522_.jpg",
+      "demo": "images/demo/haut-02.jpg",
+      "productId": 20,
+      "catId": "haut"
+    },
+    {
+      "source": "Haut/61u5kMXg+1L._AC_SX522_.jpg",
+      "demo": "images/demo/haut-03.jpg",
+      "productId": 21,
+      "catId": "haut"
+    },
+    {
+      "source": "Haut/711N-N1M08L._AC_SX522_.jpg",
+      "demo": "images/demo/haut-04.jpg",
+      "productId": 22,
+      "catId": "haut"
+    },
+    {
+      "source": "Haut/71cs3DaX8LL._AC_SX679_.jpg",
+      "demo": "images/demo/haut-05.jpg",
+      "productId": 23,
+      "catId": "haut"
+    },
+    {
+      "source": "Haut/71mG6Wii7aL._AC_SX679_.jpg",
+      "demo": "images/demo/haut-06.jpg",
+      "productId": 24,
+      "catId": "haut"
+    },
+    {
+      "source": "Haut/S2f8ac16524914b0caf4333c415d4ac40i.jpg_960x960q75.jpg_.avif",
+      "demo": "images/demo/haut-07.avif",
+      "productId": 25,
+      "catId": "haut"
+    },
+    {
+      "source": "Bas/619nhlSNX8L._AC_SX522_.jpg",
+      "demo": "images/demo/bas-01.jpg",
+      "productId": 26,
+      "catId": "pantalon"
+    },
+    {
+      "source": "Bas/61N71gJvyfL._AC_SY679_.jpg",
+      "demo": "images/demo/bas-02.jpg",
+      "productId": 27,
+      "catId": "pantalon"
+    },
+    {
+      "source": "Bas/61jj7zlIKPL._AC_SY679_.jpg",
+      "demo": "images/demo/bas-03.jpg",
+      "productId": 28,
+      "catId": "pantalon"
+    },
+    {
+      "source": "Bas/71PINyo63IL._AC_SY679_.jpg",
+      "demo": "images/demo/bas-04.jpg",
+      "productId": 29,
+      "catId": "pantalon"
+    },
+    {
+      "source": "Bas/71X-90xDWQL._AC_SY679_.jpg",
+      "demo": "images/demo/bas-05.jpg",
+      "productId": 30,
+      "catId": "pantalon"
+    },
+    {
+      "source": "Bas/71Y4kiWC0uL._AC_SX522_.jpg",
+      "demo": "images/demo/bas-06.jpg",
+      "productId": 31,
+      "catId": "pantalon"
+    },
+    {
+      "source": "Chausures/51SyhQ0TILL._AC_SY675_.jpg",
+      "demo": "images/demo/chaussure-01.jpg",
+      "productId": 32,
+      "catId": "chaussure"
+    },
+    {
+      "source": "Chausures/61TVq0CDn7L._AC_SY675_.jpg",
+      "demo": "images/demo/chaussure-02.jpg",
+      "productId": 33,
+      "catId": "chaussure"
+    },
+    {
+      "source": "Chausures/61aDwqK+l3L._AC_SY879_.jpg",
+      "demo": "images/demo/chaussure-03.jpg",
+      "productId": 34,
+      "catId": "chaussure"
+    },
+    {
+      "source": "Chausures/71cOKrpozIL._AC_SX675_.jpg",
+      "demo": "images/demo/chaussure-04.jpg",
+      "productId": 35,
+      "catId": "chaussure"
+    },
+    {
+      "source": "Chausures/71e3IdqF4PL._AC_SY675_.jpg",
+      "demo": "images/demo/chaussure-05.jpg",
+      "productId": 36,
+      "catId": "chaussure"
+    },
+    {
+      "source": "Chausures/81-Owao78FL._AC_SY675_.jpg",
+      "demo": "images/demo/chaussure-06.jpg",
+      "productId": 37,
+      "catId": "chaussure"
+    },
+    {
+      "source": "Chausures/81TMcoN7-PL._AC_SY675_.jpg",
+      "demo": "images/demo/chaussure-07.jpg",
+      "productId": 38,
+      "catId": "chaussure"
+    },
+    {
+      "source": "accesoire/Chapeau/51+WMxHqInL._AC_SX679_.jpg",
+      "demo": "images/demo/chapeau-01.jpg",
+      "productId": 39,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/51UGUbtAx+L._AC_SX569_.jpg",
+      "demo": "images/demo/chapeau-02.jpg",
+      "productId": 40,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/51XKf2g09pL._AC_SX679_.jpg",
+      "demo": "images/demo/chapeau-03.jpg",
+      "productId": 41,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/715Dluwi07L._AC_SX679_.jpg",
+      "demo": "images/demo/chapeau-04.jpg",
+      "productId": 42,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/7171w2bRRlL._AC_SX679_.jpg",
+      "demo": "images/demo/chapeau-05.jpg",
+      "productId": 43,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/71MS5u23biL._AC_SX569_.jpg",
+      "demo": "images/demo/chapeau-06.jpg",
+      "productId": 44,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/91FpsiqSgBL._AC_SX679_.jpg",
+      "demo": "images/demo/chapeau-07.jpg",
+      "productId": 45,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Chapeau/91tn43YyziL._AC_SX679_.jpg",
+      "demo": "images/demo/chapeau-08.jpg",
+      "productId": 46,
+      "catId": "chapeau"
+    },
+    {
+      "source": "accesoire/Lunettes/51YQZqHijwL._AC_SX679_.jpg",
+      "demo": "images/demo/lunettes-01.jpg",
+      "productId": 47,
+      "catId": "lunettes"
+    },
+    {
+      "source": "accesoire/Lunettes/51bw9P9dQoL._AC_SX679_.jpg",
+      "demo": "images/demo/lunettes-02.jpg",
+      "productId": 48,
+      "catId": "lunettes"
+    },
+    {
+      "source": "accesoire/Lunettes/61UFAZx360L._AC_SX679_.jpg",
+      "demo": "images/demo/lunettes-03.jpg",
+      "productId": 49,
+      "catId": "lunettes"
+    },
+    {
+      "source": "accesoire/Lunettes/71xDwTv4wdL._AC_SX679_.jpg",
+      "demo": "images/demo/lunettes-04.jpg",
+      "productId": 50,
+      "catId": "lunettes"
+    },
+    {
+      "source": "accesoire/Montres/61j6XZXMyHL._AC_SX679_.jpg",
+      "demo": "images/demo/montre-01.jpg",
+      "productId": 51,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71+bGV7g1ML._AC_SX679_.jpg",
+      "demo": "images/demo/montre-02.jpg",
+      "productId": 52,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71FsavN-NfL._AC_SX679_.jpg",
+      "demo": "images/demo/montre-03.jpg",
+      "productId": 53,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71JeCqxixYL._AC_SY606_.jpg",
+      "demo": "images/demo/montre-04.jpg",
+      "productId": 54,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71hiPOhYVEL._AC_SY675_.jpg",
+      "demo": "images/demo/montre-05.jpg",
+      "productId": 55,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71jsW6CWJfL._AC_SY675_.jpg",
+      "demo": "images/demo/montre-06.jpg",
+      "productId": 56,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71kbRVr8YfL._AC_SY675_.jpg",
+      "demo": "images/demo/montre-07.jpg",
+      "productId": 57,
+      "catId": "montres"
+    },
+    {
+      "source": "accesoire/Montres/71wbSoDNPML._AC_SY675_.jpg",
+      "demo": "images/demo/montre-08.jpg",
+      "productId": 58,
+      "catId": "montres"
+    }
+  ]
+}
